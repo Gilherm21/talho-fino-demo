@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talho Fino Barbearia — Site demo</title>
+<meta name="description" content="Talho Fino Barbearia, em Vitória de Santo Antão. Veja os preços e marque seu horário pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Libre+Franklin:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#E9B826; --tinta:#000; --rubro:#B3121F; --ficha:#FFFBEF; --linha:#C99A12;
+    --display:"Ultra", Georgia, serif;
+    --texto:"Libre Franklin", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{
+    font-family:var(--texto);color:var(--tinta);line-height:1.55;font-size:1.0625rem;
+    background-color:var(--papel);
+    /* fibra do papel */
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--rubro);outline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  h1,h2,.display{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:.005em}
+  h2{font-size:clamp(2.1rem,5vw,3.2rem);margin-bottom:.4em}
+  .lede{max-width:34em}
+
+  /* topo */
+  header{border-bottom:3px solid var(--tinta)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .marca{font-family:var(--display);font-size:1.45rem;text-decoration:none}
+  .bar nav{display:flex;gap:24px;align-items:center}
+  .bar nav a{text-decoration:none;font-weight:500}
+  .bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 1rem var(--texto);
+       padding:14px 24px;border:3px solid var(--tinta);background:var(--tinta);color:var(--papel);
+       text-decoration:none;cursor:pointer;border-radius:2px}
+  .btn:hover{background:var(--rubro);border-color:var(--rubro);color:var(--ficha)}
+  .btn.claro{background:transparent;color:var(--tinta)}
+  .btn.claro:hover{background:var(--tinta);color:var(--papel)}
+  .btn.sm{padding:9px 16px;font-size:.92rem;border-width:2px}
+
+  /* capa de cordel */
+  .capa-sec{padding:56px 0 72px}
+  .capa-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+  .capa{background:var(--ficha);border:4px solid var(--tinta);padding:14px;box-shadow:10px 10px 0 var(--tinta);transform:rotate(-1.2deg)}
+  .capa-in{border:2px solid var(--tinta);padding:22px 20px 18px;text-align:center}
+  .capa-in .display{font-size:clamp(3rem,8vw,5.4rem)}
+  .capa-in .sub{font-family:var(--display);font-size:1.05rem;margin-top:4px}
+  .capa svg{display:block;width:100%;height:auto;margin:14px 0 10px}
+  .capa .rodape-capa{font-size:.88rem;border-top:2px solid var(--tinta);padding-top:10px}
+  .capa-texto h1{font-size:clamp(2.3rem,5.2vw,3.6rem);margin-bottom:22px}
+  .capa-texto p{font-size:1.15rem;margin-bottom:30px}
+  .acoes{display:flex;gap:12px;flex-wrap:wrap}
+  .hoje{margin-top:26px;font-weight:500}
+  .hoje b{color:var(--rubro)}
+
+  @keyframes carimbo{0%{opacity:0;transform:rotate(-1.2deg) scale(1.06)}60%{opacity:1}100%{transform:rotate(-1.2deg) scale(1)}}
+  .capa{animation:carimbo .55s cubic-bezier(.2,.9,.3,1.2) both}
+
+  /* tabela de preços */
+  .tabela-sec{background:var(--tinta);color:var(--papel);padding:84px 0}
+  .tabela-sec h2{color:var(--papel)}
+  .tabela-sec .lede{color:#f3dc8f}
+  .tabela{list-style:none;margin-top:38px;max-width:760px}
+  .tabela li{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:18px 0;border-bottom:1px solid rgba(233,184,38,.35)}
+  .linha-preco{display:flex;align-items:baseline;gap:12px;min-width:0}
+  .linha-preco .nome{font-family:var(--display);font-size:1.45rem;white-space:nowrap}
+  .linha-preco .pontos{flex:1;border-bottom:3px dotted rgba(233,184,38,.6);transform:translateY(-6px);min-width:20px}
+  .linha-preco .valor{font-family:var(--display);font-size:1.45rem;white-space:nowrap}
+  .tabela .desc{grid-column:1;font-size:.95rem;color:#f3dc8f}
+  .tabela button{grid-column:2;grid-row:1 / span 2;align-self:center;background:transparent;color:var(--papel);
+     border:2px solid var(--papel);font:700 .9rem var(--texto);padding:9px 14px;cursor:pointer;border-radius:2px}
+  .tabela button:hover{background:var(--papel);color:var(--tinta)}
+  .pagamento{margin-top:28px;font-size:.98rem;color:#f3dc8f}
+
+  /* barbeiros */
+  .equipe-sec{padding:84px 0}
+  .equipe{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:34px}
+  .barbeiro{display:flex;gap:18px;align-items:center}
+  .selo{flex:none;width:88px;height:88px;border-radius:50%;border:3px solid var(--tinta);display:grid;place-items:center;
+        font-family:var(--display);font-size:2.3rem;background:var(--ficha);box-shadow:4px 4px 0 var(--tinta)}
+  .barbeiro h3{font-family:var(--display);font-weight:400;font-size:1.35rem}
+  .barbeiro p{font-size:.95rem}
+
+  /* agendamento */
+  .agenda-sec{padding:20px 0 96px}
+  .agenda-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+  .info{list-style:none;margin-top:28px;display:grid;gap:20px}
+  .info b{display:block;font-family:var(--display);font-weight:400;font-size:1.1rem}
+  .ficha{background:var(--ficha);border:3px solid var(--tinta);box-shadow:10px 10px 0 var(--tinta);padding:30px}
+  .ficha h3{font-family:var(--display);font-weight:400;font-size:1.6rem;margin-bottom:20px}
+  .campo{margin-bottom:20px}
+  .campo label,.campo .rot{display:block;font-weight:700;font-size:.95rem;margin-bottom:8px}
+  .campo .opc{font-weight:400}
+  .campo input,.campo select,.campo textarea{width:100%;font:inherit;font-size:1rem;color:var(--tinta);background:#fff;
+     border:2px solid var(--tinta);border-radius:2px;padding:11px 12px}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+  .hora{font:500 .95rem var(--texto);padding:9px 0;background:#fff;border:2px solid var(--tinta);border-radius:2px;cursor:pointer;color:var(--tinta)}
+  .hora:hover{background:var(--papel)}
+  .hora[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+  .aviso{font-size:.93rem;grid-column:1 / -1}
+  .total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--tinta);padding-top:16px;margin:6px 0 18px}
+  .total b{font-family:var(--display);font-weight:400;font-size:1.6rem}
+  .erro{color:var(--rubro);font-weight:700;min-height:1.4em;margin-bottom:8px}
+  .ficha .btn{width:100%}
+  #pronto{display:none}
+  #pronto pre{white-space:pre-wrap;font:inherit;font-size:.98rem;background:#fff;border:2px solid var(--tinta);padding:16px;margin:16px 0 20px}
+  #pronto .acoes .btn{width:auto}
+
+  footer{border-top:3px solid var(--tinta);padding:30px 0;font-size:.92rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .demo{border:2px dashed var(--tinta);padding:2px 10px;margin-left:8px;font-size:.82rem}
+
+  .zap{position:fixed;right:18px;bottom:18px;z-index:20;width:60px;height:60px;border-radius:50%;background:#25D366;
+       border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);display:grid;place-items:center}
+  .zap svg{width:30px;height:30px}
+
+  @media (max-width:880px){
+    .capa-grid,.agenda-grid{grid-template-columns:1fr;gap:40px}
+    .capa{max-width:440px}
+    .equipe{grid-template-columns:1fr;gap:22px}
+    .bar nav a:not(.btn){display:none}
+  }
+  @media (max-width:520px){
+    .duas{grid-template-columns:1fr}
+    .linha-preco .nome,.linha-preco .valor{font-size:1.2rem}
+    .ficha{padding:22px;box-shadow:6px 6px 0 var(--tinta)}
+    .capa{box-shadow:6px 6px 0 var(--tinta)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#inicio" class="marca" id="marca">Talho Fino</a>
+    <nav>
+      <a href="#precos">Preços</a>
+      <a href="#barbeiros">Barbeiros</a>
+      <a href="#agendar" class="btn sm">Marcar horário</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="capa-sec" id="inicio">
+  <div class="wrap capa-grid">
+    <div class="capa" aria-hidden="true">
+      <div class="capa-in">
+        <div class="display" id="capaNome">Talho Fino</div>
+        <div class="sub">barbearia</div>
+        <svg viewBox="0 0 400 300" id="xilo">
+          <defs>
+            <filter id="rustico"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3.2"/></filter>
+            <pattern id="hachura" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="3" height="7" fill="#000"/></pattern>
+          </defs>
+          <g filter="url(#rustico)">
+            <g id="raios"></g>
+            <circle cx="200" cy="150" r="64" fill="#FFFBEF" stroke="#000" stroke-width="6"/>
+            <!-- navalha aberta -->
+            <g transform="rotate(-24 200 150)">
+              <path d="M70 160 h150 a12 12 0 0 1 12 12 v6 a12 12 0 0 1 -12 12 h-150 a15 15 0 0 1 0 -30z" fill="#000"/>
+              <circle cx="222" cy="175" r="5" fill="#FFFBEF"/>
+              <path d="M222 168 L340 118 Q358 112 352 134 L240 182 Z" fill="url(#hachura)" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M240 182 L352 134" stroke="#B3121F" stroke-width="5"/>
+              <path d="M88 168 h100 M88 182 h100" stroke="#FFFBEF" stroke-width="2.5" stroke-dasharray="9 7"/>
+            </g>
+          </g>
+        </svg>
+        <div class="rodape-capa" id="capaRodape">Corte, barba e conversa boa</div>
+      </div>
+    </div>
+
+    <div class="capa-texto">
+      <h1>Corte bem feito, sem fila e com hora marcada.</h1>
+      <p class="lede">Escolha o serviço, o dia e o horário aqui no site. O pedido chega no nosso WhatsApp e a gente confirma.</p>
+      <div class="acoes">
+        <a href="#agendar" class="btn">Marcar horário</a>
+        <a href="#precos" class="btn claro">Ver preços</a>
+      </div>
+      <p class="hoje" id="hoje"></p>
+    </div>
+  </div>
+</section>
+
+<section class="tabela-sec" id="precos">
+  <div class="wrap">
+    <h2>Tabela de preços</h2>
+    <p class="lede">O preço da tabela é o preço que você paga. Toque em "Marcar" e o serviço já vem escolhido na ficha.</p>
+    <ul class="tabela" id="tabela"></ul>
+    <p class="pagamento">Aceitamos Pix, cartão e dinheiro. Navalha descartável em todo atendimento.</p>
+  </div>
+</section>
+
+<section class="equipe-sec" id="barbeiros">
+  <div class="wrap">
+    <h2>Quem corta</h2>
+    <div class="equipe" id="equipe"></div>
+  </div>
+</section>
+
+<section class="agenda-sec" id="agendar">
+  <div class="wrap agenda-grid">
+    <div>
+      <h2>Marque seu horário</h2>
+      <p>Leva menos de um minuto. O horário só fica garantido depois que a gente responder no WhatsApp.</p>
+      <ul class="info">
+        <li><b>Onde fica</b><span id="endereco"></span></li>
+        <li><b>Quando abre</b><span id="horarios"></span></li>
+        <li><b>WhatsApp</b><span id="fone"></span></li>
+      </ul>
+    </div>
+
+    <div class="ficha">
+      <form id="form" novalidate>
+        <h3>Ficha de agendamento</h3>
+        <div class="campo">
+          <label for="fServico">Serviço</label>
+          <select id="fServico"></select>
+        </div>
+        <div class="duas">
+          <div class="campo">
+            <label for="fBarbeiro">Barbeiro</label>
+            <select id="fBarbeiro"></select>
+          </div>
+          <div class="campo">
+            <label for="fDia">Dia</label>
+            <input type="date" id="fDia">
+          </div>
+        </div>
+        <div class="campo">
+          <span class="rot" id="rotHora">Horário</span>
+          <div class="horas" id="horas" role="group" aria-labelledby="rotHora"><span class="aviso">Escolha o dia para ver os horários livres.</span></div>
+        </div>
+        <div class="campo">
+          <label for="fNome">Seu nome</label>
+          <input type="text" id="fNome" autocomplete="name">
+        </div>
+        <div class="campo">
+          <label for="fObs">Algum detalhe? <span class="opc">(opcional)</span></label>
+          <textarea id="fObs" rows="2" placeholder="Ex.: degradê baixo, primeira vez aqui"></textarea>
+        </div>
+        <div class="total"><span>Total</span><b id="total"></b></div>
+        <p class="erro" id="erro" role="alert"></p>
+        <button type="submit" class="btn">Enviar pedido no WhatsApp</button>
+      </form>
+
+      <div id="pronto" aria-live="polite">
+        <h3>Confira seu pedido</h3>
+        <p>Toque em "Abrir WhatsApp" e envie a mensagem. A gente responde confirmando o horário.</p>
+        <pre id="previa"></pre>
+        <div class="acoes">
+          <a class="btn" id="linkZap" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+          <button class="btn claro" id="copiar" type="button">Copiar mensagem</button>
+          <button class="btn claro" id="voltar" type="button">Corrigir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span id="rodNome"></span>, <span id="ano"></span> <span class="demo">site demonstrativo</span></span>
+    <span>Site por [sua marca]</span>
+  </div>
+</footer>
+
+<a class="zap" id="zap" href="#" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 32 32" fill="#000"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg>
+</a>
+
+<script>
+/* =====================================================
+   CONFIGURAÇÃO DO CLIENTE: troque só este bloco
+   para reaproveitar o site em outra barbearia.
+   ===================================================== */
+const CONFIG = {
+  nome: "Talho Fino",
+  frase: "Corte, barba e conversa boa",
+  whatsapp: "5581999999999",            // 55 + DDD + número, só dígitos
+  endereco: "Rua Exemplo, 123, Centro, Vitória de Santo Antão (PE)",
+  intervaloMin: 30,
+  horarios: { 0:null, 1:["09:00","19:00"], 2:["09:00","19:00"], 3:["09:00","19:00"],
+              4:["09:00","19:00"], 5:["09:00","20:00"], 6:["08:00","17:00"] },
+  almoco: ["12:00","13:00"],
+  servicos: [
+    { nome:"Corte",         preco:35, dur:30, desc:"Máquina e tesoura, acabamento na navalha." },
+    { nome:"Barba",         preco:25, dur:30, desc:"Toalha quente, navalha e balm." },
+    { nome:"Corte e barba", preco:55, dur:60, desc:"Os dois juntos, cinco reais mais barato." },
+    { nome:"Degradê",       preco:40, dur:40, desc:"Do zero ao comprimento que você pedir." },
+    { nome:"Pigmentação",   preco:30, dur:30, desc:"Disfarça falhas no cabelo ou na barba." },
+    { nome:"Sobrancelha",   preco:15, dur:15, desc:"Limpeza e alinhamento na navalha." }
+  ],
+  barbeiros: [
+    { nome:"Rafael", sobre:"Abriu a casa. Bom de degradê." },
+    { nome:"Diego",  sobre:"Barba e acabamento na navalha." },
+    { nome:"Lucas",  sobre:"Corte clássico e corte infantil." }
+  ]
+};
+/* ===================================================== */
+
+const $ = s => document.querySelector(s);
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const min = t => { const [h,m]=t.split(":").map(Number); return h*60+m; };
+const hhmm = m => String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const zap = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// raios da xilogravura
+(function(){
+  const g = $("#raios"); let d = "";
+  for (let i=0;i<24;i++){
+    const a1=(i/24)*Math.PI*2, a2=a1+Math.PI/48, r1=78, r2=i%2?150:190;
+    const p=(a,r)=>`${200+Math.cos(a)*r} ${150+Math.sin(a)*r}`;
+    d += `M${p(a1-0.05,r1)} L${p(a1,r2)} L${p(a2,r2)} L${p(a2+0.05,r1)}Z `;
+  }
+  g.innerHTML = `<path d="${d}" fill="#000"/>`;
+})();
+
+// textos
+$("#marca").textContent = CONFIG.nome;
+$("#capaNome").textContent = CONFIG.nome;
+$("#capaRodape").textContent = CONFIG.frase;
+$("#rodNome").textContent = CONFIG.nome;
+$("#ano").textContent = new Date().getFullYear();
+$("#endereco").textContent = CONFIG.endereco;
+const n = CONFIG.whatsapp.replace(/^55/,"");
+$("#fone").textContent = `(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}`;
+$("#zap").href = zap(`Olá! Vim pelo site da ${CONFIG.nome} e tenho uma dúvida.`);
+
+(function(){
+  const h = CONFIG.horarios, base = h[1], partes = [];
+  if (base && [2,3,4].every(d=>h[d] && h[d].join()===base.join())) partes.push(`segunda a quinta, das ${base[0]} às ${base[1]}`);
+  if (h[5]) partes.push(`sexta, das ${h[5][0]} às ${h[5][1]}`);
+  if (h[6]) partes.push(`sábado, das ${h[6][0]} às ${h[6][1]}`);
+  $("#horarios").textContent = partes.join("; ") + (h[0] ? "" : ". Domingo fechado.");
+  const t = h[new Date().getDay()];
+  $("#hoje").innerHTML = t ? `Hoje a casa abre das <b>${t[0]} às ${t[1]}</b>.` : `Hoje estamos fechados. <b>Marque para amanhã.</b>`;
+})();
+
+// tabela e ficha
+$("#tabela").innerHTML = CONFIG.servicos.map((s,i)=>`
+  <li>
+    <div class="linha-preco"><span class="nome">${esc(s.nome)}</span><span class="pontos" aria-hidden="true"></span><span class="valor">${brl(s.preco)}</span></div>
+    <span class="desc">${esc(s.desc)} ${s.dur} min.</span>
+    <button type="button" data-s="${i}" aria-label="Marcar ${esc(s.nome)}">Marcar</button>
+  </li>`).join("");
+$("#fServico").innerHTML = CONFIG.servicos.map((s,i)=>`<option value="${i}">${esc(s.nome)}, ${brl(s.preco)}</option>`).join("");
+document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{
+  $("#fServico").value = b.dataset.s; total();
+  $("#agendar").scrollIntoView({behavior:"smooth"}); $("#fDia").focus({preventScroll:true});
+}));
+
+$("#equipe").innerHTML = CONFIG.barbeiros.map(b=>`
+  <div class="barbeiro"><div class="selo" aria-hidden="true">${esc(b.nome[0])}</div><div><h3>${esc(b.nome)}</h3><p>${esc(b.sobre)}</p></div></div>`).join("");
+$("#fBarbeiro").innerHTML = `<option value="">Qualquer um</option>` + CONFIG.barbeiros.map(b=>`<option>${esc(b.nome)}</option>`).join("");
+
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const lim = new Date(); lim.setDate(lim.getDate()+30);
+$("#fDia").min = iso(new Date()); $("#fDia").max = iso(lim);
+
+let hora = null;
+function horas(){
+  hora = null;
+  const v = $("#fDia").value, box = $("#horas");
+  if (!v){ box.innerHTML = `<span class="aviso">Escolha o dia para ver os horários livres.</span>`; return; }
+  const d = new Date(v+"T12:00:00"), h = CONFIG.horarios[d.getDay()];
+  if (!h){ box.innerHTML = `<span class="aviso">Não abrimos no ${DIAS[d.getDay()]}. Escolha outro dia.</span>`; return; }
+  const hoje = v === iso(new Date());
+  const agora = new Date().getHours()*60 + new Date().getMinutes() + 30;
+  const alm = CONFIG.almoco ? CONFIG.almoco.map(min) : null;
+  const lista = [];
+  for (let m=min(h[0]); m+CONFIG.intervaloMin<=min(h[1]); m+=CONFIG.intervaloMin){
+    if (alm && m>=alm[0] && m<alm[1]) continue;
+    if (hoje && m<agora) continue;
+    lista.push(hhmm(m));
+  }
+  box.innerHTML = lista.length
+    ? lista.map(t=>`<button type="button" class="hora" aria-pressed="false" data-t="${t}">${t}</button>`).join("")
+    : `<span class="aviso">Os horários de hoje acabaram. Escolha outro dia.</span>`;
+  box.querySelectorAll(".hora").forEach(b=>b.addEventListener("click",()=>{
+    box.querySelectorAll(".hora").forEach(x=>x.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true"); hora = b.dataset.t;
+  }));
+}
+$("#fDia").addEventListener("change", horas);
+function total(){ $("#total").textContent = brl(CONFIG.servicos[$("#fServico").value].preco); }
+$("#fServico").addEventListener("change", total); total();
+
+let msg = "";
+$("#form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const erro = $("#erro"); erro.textContent = "";
+  const nome = $("#fNome").value.trim(), dia = $("#fDia").value;
+  if (!dia){ erro.textContent = "Escolha o dia."; return $("#fDia").focus(); }
+  if (!hora){ erro.textContent = "Escolha um horário."; return; }
+  if (nome.length < 2){ erro.textContent = "Escreva seu nome."; return $("#fNome").focus(); }
+  const s = CONFIG.servicos[$("#fServico").value], d = new Date(dia+"T12:00:00");
+  const obs = $("#fObs").value.trim();
+  msg = `Olá! Quero marcar um horário na ${CONFIG.nome}.
+
+Serviço: ${s.nome} (${brl(s.preco)})
+Barbeiro: ${$("#fBarbeiro").value || "qualquer um"}
+Dia: ${DIAS[d.getDay()]}, ${d.toLocaleDateString("pt-BR")}
+Horário: ${hora}
+Nome: ${nome}` + (obs ? `\nDetalhe: ${obs}` : "") + `
+
+Pode confirmar?`;
+  $("#previa").textContent = msg;
+  $("#linkZap").href = zap(msg);
+  $("#form").style.display = "none"; $("#pronto").style.display = "block";
+  $("#linkZap").focus();
+});
+$("#voltar").addEventListener("click", ()=>{ $("#pronto").style.display="none"; $("#form").style.display="block"; });
+$("#copiar").addEventListener("click", async ()=>{
+  const b = $("#copiar");
+  try { await navigator.clipboard.writeText(msg); b.textContent = "Mensagem copiada"; }
+  catch { b.textContent = "Não deu para copiar"; }
+  setTimeout(()=> b.textContent = "Copiar mensagem", 2000);
+});
+</script>
+</body>
+</html>
